@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fbf9f5; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .cam video, .cam img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+      <!-- Tomas (cada una dentro de una "cámara" que se acerca suave) -->
+      <div id="cam1" class="cam" style="z-index: 1"><video id="v1" class="clip" src="assets/c2-spray.mp4" muted playsinline data-start="0" data-duration="2" data-track-index="1"></video></div>
+      <div id="cam2" class="cam" style="z-index: 2"><video id="v2" class="clip" src="assets/c1-gotas.mp4" muted playsinline data-start="2" data-duration="2" data-track-index="1"></video></div>
+      <div id="cam3" class="cam" style="z-index: 3"><video id="v3" class="clip" src="assets/c3-limpieza.mp4" muted playsinline data-start="4" data-duration="4" data-track-index="1"></video></div>
+      <div id="cam4" class="cam" style="z-index: 4"><video id="v4" class="clip" src="assets/c4-limpio.mp4" muted playsinline data-start="8" data-duration="3" data-track-index="1"></video></div>
+      <div id="cam5" class="cam" style="z-index: 5"><video id="v5" class="clip" src="assets/c5-dorado.mp4" muted playsinline data-start="11" data-duration="2" data-track-index="1"></video></div>
+      <div id="cam6" class="cam" style="z-index: 6"><img id="v6" class="clip" src="assets/c6-celeste.jpg" alt="Frasco celeste" data-start="13" data-duration="2" data-track-index="1" /></div>
+      <div id="cam7" class="cam" style="z-index: 7"><video id="v7" class="clip" src="assets/c7-final.mp4" muted playsinline data-start="15" data-duration="5" data-track-index="1"></video></div>
+
+      <!-- Textos y gráficos de marca -->
+      <div id="textos" data-composition-id="textos" data-composition-src="compositions/textos.html" data-start="0" data-duration="20" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 20"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Movimiento de cámara suave en cada toma
+      [["#cam1", 0, 2, 1.0, 1.06], ["#cam2", 2, 2, 1.04, 1.0], ["#cam3", 4, 4, 1.0, 1.05], ["#cam4", 8, 3, 1.0, 1.08],
+       ["#cam5", 11, 2, 1.05, 1.0], ["#cam6", 13, 2, 1.0, 1.1], ["#cam7", 15, 5, 1.0, 1.04]].forEach(([id, t, d, a, b]) => {
+        tl.fromTo(id, { scale: a }, { scale: b, duration: d, ease: "none", transformOrigin: "50% 50%" }, t);
+      });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

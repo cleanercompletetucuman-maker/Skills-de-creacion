@@ -1,0 +1,117 @@
+<template>
+  <style>
+    @font-face { font-family: "Outfit"; font-weight: 800; src: url("assets/fonts/outfit-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Outfit"; font-weight: 900; src: url("assets/fonts/outfit-latin-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 700; src: url("assets/fonts/manrope-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-latin-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; --noche: #1b2140; --azul: #0e92df; --profundo: #0a62b5; --oro: #b07a1e; }
+    .card { position: absolute; left: 90px; width: 900px; padding: 30px 36px 34px; border-radius: 34px;
+      background: rgba(255, 255, 255, 0.9); border: 3px solid rgba(255, 255, 255, 1);
+      box-shadow: 0 18px 50px rgba(27, 33, 64, 0.22); text-align: center; }
+    .t { font-family: "Outfit", sans-serif; font-weight: 900; text-transform: uppercase; color: var(--noche); line-height: 1.02; letter-spacing: -0.01em; }
+    .t .a { color: var(--azul); }
+    .t .o { color: var(--oro); }
+    .sm { font-size: 64px; }
+    .lg { font-size: 92px; }
+    .compact { padding: 20px 30px 24px; }
+    .compact .sm { font-size: 50px; }
+    .compact .lg { font-size: 74px; }
+    .meta { margin-top: 8px; font-family: "Manrope", sans-serif; font-weight: 800; font-size: 32px; letter-spacing: 0.1em; text-transform: uppercase; color: #4b5168; }
+    .pill { position: absolute; padding: 16px 30px; border-radius: 999px; font-family: "Outfit", sans-serif; font-weight: 800;
+      font-size: 38px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 10px 30px rgba(27, 33, 64, 0.2); }
+    .pill-a { background: #e3f1fb; color: var(--profundo); }
+    .pill-b { background: #f4f5f7; color: var(--noche); }
+    .pill-oro { background: linear-gradient(90deg, #edd08a, #c9932f); color: #3a2606; }
+    .spark { position: absolute; width: 110px; height: 110px; }
+    #f-band { position: absolute; left: 0; top: 1500px; width: 1080px; height: 420px; }
+    #f-logo { position: absolute; left: 215px; top: 0; width: 450px; }
+    #f-sub { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 46px; color: var(--noche); }
+    #f-ig { font-family: "Manrope", sans-serif; font-weight: 700; font-size: 38px; color: var(--profundo); }
+  </style>
+  <div id="root" data-composition-id="textos" data-width="1080" data-height="1920">
+    <!-- 1 · Hook -->
+    <div id="c-hook" class="card clip" data-start="0" data-duration="2" style="top: 290px">
+      <div class="t sm">¿Tus lentes quedan</div>
+      <div class="t lg">con <span class="a">marcas?</span></div>
+    </div>
+    <!-- 2 · Spray -->
+    <div id="c-spray" class="card clip" data-start="2" data-duration="2" style="top: 290px">
+      <div class="t sm">Un spray…</div>
+      <div class="t lg">una <span class="a">pasada.</span></div>
+    </div>
+    <!-- 3 · Limpieza: atributos -->
+    <div id="p-anti" class="pill pill-a clip" data-start="4.2" data-duration="3.8" style="left: 90px; top: 300px">Apto antirreflejo</div>
+    <div id="p-nat" class="pill pill-b clip" data-start="4.2" data-duration="3.8" style="left: 90px; top: 400px">Extractos naturales</div>
+    <div id="p-ph" class="pill pill-a clip" data-start="4.2" data-duration="3.8" style="left: 90px; top: 500px">Jabones pH neutro</div>
+    <!-- 4 · Resultado -->
+    <div id="c-res" class="card clip" data-start="8" data-duration="3" style="top: 290px">
+      <div class="t sm">Limpio y</div>
+      <div class="t lg"><span class="a">sin marcas.</span></div>
+    </div>
+    <svg id="s1" class="spark clip" viewBox="0 0 100 100" data-start="8.3" data-duration="2.7" style="left: 300px; top: 900px" data-layout-ignore>
+      <path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0 Z" fill="#ffffff" />
+    </svg>
+    <svg id="s2" class="spark clip" viewBox="0 0 100 100" data-start="8.6" data-duration="2.4" style="left: 640px; top: 820px; width: 70px; height: 70px" data-layout-ignore>
+      <path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0 Z" fill="#ffffff" />
+    </svg>
+    <!-- 5 · Dorada -->
+    <div id="p-prem" class="pill pill-oro clip" data-start="11" data-duration="2" style="left: 90px; top: 270px">Línea premium</div>
+    <div id="c-oro" class="card compact clip" data-start="11" data-duration="2" style="top: 350px">
+      <div class="t sm">Con extracto de</div>
+      <div class="t lg"><span class="o">miel y almendras</span></div>
+    </div>
+    <!-- 6 · Celeste -->
+    <div id="c-cel" class="card compact clip" data-start="13" data-duration="2" style="top: 270px">
+      <div class="t sm">Con extracto de</div>
+      <div class="t lg"><span class="a">pepino y girasol</span></div>
+      <div id="c-cel-meta" class="meta">60 ml · Industria Argentina</div>
+    </div>
+    <!-- 7 · Cierre -->
+    <div id="c-fin" class="card clip" data-start="15" data-duration="5" style="top: 260px; padding-top: 28px; padding-bottom: 26px">
+      <div id="f-logo-box" style="position: relative; height: 150px"><img id="f-logo" src="assets/logo-azul.webp" alt="Cleaner Complete" /></div>
+      <div class="t lg" style="margin-top: 12px; font-size: 84px">Limpieza <span class="a">completa.</span></div>
+      <div id="f-sub" style="margin-top: 18px">Pedilo en tu óptica</div>
+      <div id="f-ig" style="margin-top: 6px">@CleanerComplete</div>
+    </div>
+    <svg id="f-band" class="clip" viewBox="0 0 1080 420" preserveAspectRatio="none" data-start="15" data-duration="5" data-layout-ignore>
+      <defs>
+        <linearGradient id="g-band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43bcf6" /><stop offset="1" stop-color="#0a62b5" /></linearGradient>
+      </defs>
+      <path id="f-wave" d="M0 210 C 300 90, 700 330, 1080 120 L1080 420 L0 420 Z" fill="url(#g-band)" />
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const pop = (id, t) => {
+      tl.fromTo(id, { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, t);
+    };
+    const out = (id, t) => tl.to(id, { opacity: 0, y: -20, duration: 0.18, ease: "power2.in" }, t);
+    // Hook: palabra a palabra dentro de la tarjeta
+    pop("#c-hook", 0.05);
+    tl.fromTo("#c-hook .a", { color: "#1b2140" }, { color: "#0e92df", duration: 0.2 }, 0.7);
+    out("#c-hook", 1.8);
+    pop("#c-spray", 2.05); out("#c-spray", 3.8);
+    [["#p-anti", 4.25], ["#p-nat", 4.6], ["#p-ph", 4.95]].forEach(([id, t]) => {
+      tl.fromTo(id, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, t);
+      tl.to(id, { opacity: 0, x: -40, duration: 0.18, ease: "power2.in" }, 7.78);
+    });
+    pop("#c-res", 8.05); out("#c-res", 10.8);
+    [["#s1", 8.3], ["#s2", 8.6]].forEach(([id, t]) => {
+      tl.fromTo(id, { opacity: 0, scale: 0.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, t);
+      tl.to(id, { scale: 0.75, opacity: 0.85, duration: 0.6, yoyo: true, repeat: 2, ease: "sine.inOut" }, t + 0.45);
+    });
+    tl.fromTo("#p-prem", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, 11.05);
+    pop("#c-oro", 11.15); out("#c-oro", 12.8); tl.to("#p-prem", { opacity: 0, duration: 0.18 }, 12.8);
+    pop("#c-cel", 13.05); out("#c-cel", 14.8);
+    tl.fromTo("#c-cel-meta", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.4);
+    // Cierre: logo con escala suave, lema y llamado
+    tl.fromTo("#c-fin", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 15.1);
+    tl.fromTo("#f-logo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 15.25);
+    tl.fromTo("#c-fin .t", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 15.7);
+    tl.fromTo("#f-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 16.3);
+    tl.fromTo("#f-ig", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 16.6);
+    tl.fromTo("#f-wave", { y: 260 }, { y: 0, duration: 0.7, ease: "power3.out" }, 15.1);
+    tl.to("#f-wave", { attr: { d: "M0 160 C 320 300, 680 60, 1080 200 L1080 420 L0 420 Z" }, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 15.8);
+    window.__timelines["textos"] = tl;
+  </script>
+</template>
